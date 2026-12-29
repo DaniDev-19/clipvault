@@ -37,10 +37,10 @@ impl SnippetInput {
         if content.chars().count() > 50_000 {
             return Err("El contenido no puede superar los 50.000 caracteres.".into());
         }
-        if let Some(tag) = &self.tag {
-            if tag.trim().chars().count() > 30 {
-                return Err("La etiqueta no puede superar los 30 caracteres.".into());
-            }
+        if let Some(tag) = &self.tag
+            && tag.trim().chars().count() > 30
+        {
+            return Err("La etiqueta no puede superar los 30 caracteres.".into());
         }
 
         Ok(())

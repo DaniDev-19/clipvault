@@ -124,6 +124,12 @@ pub fn duplicate_snippet(
             created_at: timestamp(),
         };
         storage::insert(&connection, &duplicate)?;
+        crate::network::storage::copy_report_snippet(
+            &connection,
+            &original.id,
+            &duplicate.id,
+            duplicate.created_at,
+        )?;
         duplicate
     };
 

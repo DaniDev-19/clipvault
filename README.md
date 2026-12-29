@@ -113,7 +113,7 @@ Consulta los README dentro de `crud/backend` y `crud/frontend` para el mapa de e
 
 ## 3. ClipVault Local
 
-Aplicación de escritorio para crear, buscar, fijar, duplicar y copiar snippets. Usa Tauri v2 con React/TypeScript. Los datos son locales en SQLite dentro del directorio de datos de la aplicación. Al migrar desde versiones anteriores, importa el JSON existente sin eliminarlo.
+Aplicación de escritorio para crear, buscar, fijar, duplicar y copiar snippets, e inspeccionar la red local con auditoría defensiva (hallazgos y recomendaciones, túneles y accesos remotos) y exportaciones del mapa/informe a PNG, JPEG, PDF y Excel. Los informes guardados como snippet se abren en un visor ampliado. Usa Tauri v2 con React/TypeScript. Los datos son locales en SQLite dentro del directorio de datos de la aplicación. Al migrar desde versiones anteriores, importa el JSON existente sin eliminarlo.
 
 ### Desarrollo
 
@@ -225,7 +225,7 @@ Los artefactos quedan bajo `src-tauri/gen/android/app/build/outputs/`. Para dist
 
 ## Publicar una release de ClipVault
 
-Cada versión de ClipVault debe usar el mismo número SemVer en `clipvault-local/package.json`, `clipvault-local/src-tauri/Cargo.toml` y `clipvault-local/src-tauri/tauri.conf.json`. Sube el código fuente y crea un tag como `v0.3.0`.
+Cada versión de ClipVault debe usar el mismo número SemVer en `clipvault-local/package.json`, `clipvault-local/src-tauri/Cargo.toml` y `clipvault-local/src-tauri/tauri.conf.json`. Sube el código fuente y crea un tag como `v0.4.0`.
 
 Para compilar una AppImage de actualización firmada en Linux x86_64, se necesita la clave privada de Tauri guardada fuera del repositorio:
 

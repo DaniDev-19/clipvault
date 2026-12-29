@@ -58,13 +58,13 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
 
     let tray = tray_builder.build(app)?;
 
-    tray.on_menu_event(|app, event| handle_menu_event(app, event));
+    tray.on_menu_event(handle_menu_event);
     tray.on_tray_icon_event(|tray, event| {
-        if let TrayIconEvent::Click { .. } = event {
-            if let Some(window) = tray.app_handle().get_webview_window("main") {
-                let _ = window.show();
-                let _ = window.set_focus();
-            }
+        if let TrayIconEvent::Click { .. } = event
+            && let Some(window) = tray.app_handle().get_webview_window("main")
+        {
+            let _ = window.show();
+            let _ = window.set_focus();
         }
     });
 
@@ -91,15 +91,11 @@ fn handle_menu_event(app: &AppHandle, event: MenuEvent) {
         id if id.starts_with("copy:") => {
             let snippet_id = id.trim_start_matches("copy:");
             let state = app.state::<AppState>();
-            if let Ok(connection) = state.database.lock() {
-                if let Ok(Some(snippet)) = storage::find(&connection, snippet_id) {
-                    match Clipboard::new() {
-                        Ok(mut clipboard) => {
-                            let _ = clipboard.set_text(snippet.content.clone());
-                        }
-                        Err(_) => {}
-                    }
-                }
+            if let Ok(connection) = state.database.lock()
+                && let Ok(Some(snippet)) = storage::find(&connection, snippet_id)
+                && let Ok(mut clipboard) = Clipboard::new()
+            {
+                let _ = clipboard.set_text(snippet.content.clone());
             }
         }
         _ => {}

@@ -19,3 +19,15 @@ input,
 textarea {
   font: inherit;
 }
+
+.react-flow {
+  --xy-background-color: #020617;
+  --xy-controls-button-background-color: #0f172a;
+  --xy-controls-button-background-color-hover: #1e293b;
+  --xy-controls-button-color: #cbd5e1;
+  --xy-controls-button-color-hover: #f8fafc;
+  --xy-controls-button-border-color: #334155;
+  --xy-controls-box-shadow: 0 0 0 1px rgba(51, 65, 85, 0.7);
+  --xy-minimap-background-color: #0f172a;
+  --xy-attribution-background-color: rgba(2, 6, 23, 0.65);
+}

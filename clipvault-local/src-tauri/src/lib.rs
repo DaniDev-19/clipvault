@@ -1,5 +1,6 @@
 mod commands;
 mod models;
+mod network;
 mod state;
 mod storage;
 mod tray;
@@ -14,6 +15,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .setup(|app| {
@@ -41,6 +43,18 @@ pub fn run() {
             commands::duplicate_snippet,
             commands::toggle_pinned,
             commands::delete_snippet,
+            network::commands::get_local_network_info,
+            network::commands::start_network_scan,
+            network::commands::cancel_network_scan,
+            network::commands::list_network_scans,
+            network::commands::get_network_scan,
+            network::commands::delete_network_scan,
+            network::commands::reaudit_network_host,
+            network::commands::create_network_report_snippet,
+            network::commands::get_network_report_snippet,
+            network::commands::list_network_report_snippet_ids,
+            network::commands::save_network_export,
+            network::commands::export_network_scan_xlsx,
             updater::is_appimage
         ])
         .run(tauri::generate_context!())

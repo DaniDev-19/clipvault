@@ -4,6 +4,8 @@ import type { Snippet } from "../types/snippet";
 
 type Props = {
   snippet: Snippet;
+  hasReport?: boolean;
+  onOpenReport?: (snippet: Snippet) => void;
   onEdit: (snippet: Snippet) => void;
   onDuplicate: (id: string) => Promise<void>;
   onTogglePinned: (id: string) => Promise<void>;
@@ -12,6 +14,8 @@ type Props = {
 
 export function SnippetCard({
   snippet,
+  hasReport = false,
+  onOpenReport,
   onEdit,
   onDuplicate,
   onTogglePinned,
@@ -47,20 +51,48 @@ export function SnippetCard({
             </span>
           )}
         </div>
-        <button
-          onClick={() => void copy()}
-          disabled={copyState === "copying"}
-          aria-label={`Copiar ${snippet.title}`}
-          className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-medium transition disabled:cursor-wait disabled:opacity-60 ${
-            copyState === "copied"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-              : copyState === "error"
-                ? "border-red-500/40 bg-red-500/10 text-red-300"
-                : "border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"
-          }`}
-        >
-          {copyState === "copying" ? "Copiando..." : copyState === "copied" ? "Copiado" : "Copiar"}
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {hasReport && onOpenReport && (
+            <button
+              type="button"
+              onClick={() => onOpenReport(snippet)}
+              aria-label={`Abrir informe de red de ${snippet.title}`}
+              title="Abrir informe de red"
+              className="rounded-lg border border-violet-500/30 bg-violet-500/10 p-2 text-violet-200 transition hover:bg-violet-500/20"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <path d="M8 17v-3" />
+                <path d="M12 17v-5" />
+                <path d="M16 17v-2" />
+              </svg>
+            </button>
+          )}
+          <button
+            onClick={() => void copy()}
+            disabled={copyState === "copying"}
+            aria-label={`Copiar ${snippet.title}`}
+            className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-medium transition disabled:cursor-wait disabled:opacity-60 ${
+              copyState === "copied"
+                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                : copyState === "error"
+                  ? "border-red-500/40 bg-red-500/10 text-red-300"
+                  : "border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"
+            }`}
+          >
+            {copyState === "copying" ? "Copiando..." : copyState === "copied" ? "Copiado" : "Copiar"}
+          </button>
+        </div>
       </div>
 
       {copyState === "copied" && (

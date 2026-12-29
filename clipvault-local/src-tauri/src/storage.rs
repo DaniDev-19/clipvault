@@ -61,6 +61,7 @@ pub fn initialize(app_data_dir: &Path) -> Result<Connection, String> {
         )
         .map_err(|error| format!("No se pudo inicializar el esquema SQLite: {error}"))?;
 
+    crate::network::storage::initialize_schema(&connection)?;
     import_legacy_json(&connection, app_data_dir)?;
     Ok(connection)
 }
