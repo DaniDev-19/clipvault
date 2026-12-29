@@ -1,117 +1,10 @@
-# Rust Project
+# ClipVault Local
 
-Repositorio de aprendizaje de Rust con tres proyectos de dificultad progresiva: una aplicación CLI, una API web con frontend y una aplicación de escritorio con Tauri.
+Este repositorio contiene la aplicación de escritorio ClipVault Local, construida con Tauri v2, Rust y React. Los proyectos de aprendizaje CLI y CRUD se trasladaron a [DaniDev-19/backend-practicas-rust](https://github.com/DaniDev-19/backend-practicas-rust).
 
-## Proyectos
+Consulta la [documentación completa de ClipVault](clipvault-local/README.md) para arquitectura, desarrollo, compilación y releases.
 
-| Directorio | Proyecto | Qué se practica |
-|---|---|---|
-| [`notas-cli/`](notas-cli/) | Gestor de notas por terminal | Rust, argumentos CLI, structs, `serde`, JSON y operaciones CRUD sobre archivos. |
-| [`crud/`](crud/) | Gestor web de notas y productos | Axum, Tokio, PostgreSQL, SQLx, SeaORM, autenticación, seguridad web y React. |
-| [`clipvault-local/`](clipvault-local/) | ClipVault Local | Tauri v2, React, TypeScript, comandos Rust por IPC, almacenamiento local y APIs del sistema operativo. |
-
-Los proyectos son independientes; no forman un único workspace Cargo. Cada uno tiene sus propias instrucciones:
-
-- [Documentación de la API](crud/backend/README.md)
-- [Documentación del frontend CRUD](crud/frontend/README.md)
-- [Documentación de ClipVault](clipvault-local/README.md)
-
-## Requisitos generales
-
-- Rust estable y Cargo.
-- Node.js LTS y npm para los frontends.
-- Git.
-- Para el backend web: PostgreSQL.
-- Para ClipVault desktop en Linux: dependencias GTK/WebKit de Tauri.
-
-## 1. Gestor de notas CLI
-
-La CLI guarda notas en `notas.json`, relativo al directorio actual desde el que se ejecuta.
-
-```bash
-cd notas-cli
-cargo run -- add "Idea" "Practicar ownership"
-cargo run -- list
-cargo run -- edit 1 "Idea actualizada" "Practicar ownership y borrowing"
-cargo run -- delete 1
-```
-
-Ver ayuda:
-
-```bash
-cargo run
-```
-
-Verificar el crate:
-
-```bash
-cargo fmt --check
-cargo test
-```
-
-## 2. API CRUD y frontend
-
-La API de `crud/backend` expone rutas para autenticación, notas y productos. Usa PostgreSQL, JWT en cookies HttpOnly, protección CSRF y validación de peticiones. El frontend React de `crud/frontend` consume la API.
-
-### Iniciar PostgreSQL y el backend
-
-Se necesita PostgreSQL disponible. En una terminal:
-
-```bash
-cd crud/backend
-cp .env.example .env
-```
-
-Edita `.env`, configura `DATABASE_URL` y genera un secreto para `JWT_SECRET`:
-
-```bash
-openssl rand -hex 32
-```
-
-Crea la base de datos si todavía no existe y arranca el servidor:
-
-```bash
-createdb notas_db
-cargo run
-```
-
-Las migraciones SQL se ejecutan automáticamente al iniciar. La API queda en `http://127.0.0.1:3001`.
-
-Comprobar salud:
-
-```bash
-curl http://127.0.0.1:3001/health
-```
-
-### Iniciar el frontend
-
-En otra terminal, desde la raíz del repositorio:
-
-```bash
-cd crud/frontend
-npm ci
-npm run dev
-```
-
-Abre `http://localhost:5173`. Vite redirige `/api` al backend local. El backend debe estar en marcha.
-
-Comandos de calidad:
-
-```bash
-# crud/backend
-cargo fmt --check
-cargo check
-cargo clippy --all-targets -- -D warnings
-cargo test
-
-# crud/frontend
-npm run lint
-npm run build
-```
-
-Consulta los README dentro de `crud/backend` y `crud/frontend` para el mapa de endpoints, autenticación, esquema de datos, variables de entorno y detalle de la arquitectura.
-
-## 3. ClipVault Local
+## ClipVault Local
 
 Aplicación de escritorio para crear, buscar, fijar, duplicar y copiar snippets, e inspeccionar la red local con auditoría defensiva (hallazgos y recomendaciones, túneles y accesos remotos) y exportaciones del mapa/informe a PNG, JPEG, PDF y Excel. Los informes guardados como snippet se abren en un visor ampliado. Usa Tauri v2 con React/TypeScript. Los datos son locales en SQLite dentro del directorio de datos de la aplicación. Al migrar desde versiones anteriores, importa el JSON existente sin eliminarlo.
 
@@ -152,13 +45,13 @@ TAURI_SIGNING_PRIVATE_KEY="$HOME/.tauri/clipvault-local-v2.key" npm run tauri bu
 
 Los instaladores se generan en `clipvault-local/src-tauri/target/release/bundle/`. Según la plataforma Linux, Tauri puede generar `.deb`, `.rpm`, AppImage y otros formatos.
 
-La release `v0.2.0` está publicada en [GitHub Releases](https://github.com/DaniDev-19/Rust-Project/releases/latest). Los artefactos actuales son para **Linux x86_64**. En Debian/Ubuntu se puede instalar el `.deb` con:
+La release `v0.4.0` está publicada en [GitHub Releases](https://github.com/DaniDev-19/Rust-Project/releases/latest). Los artefactos actuales son para **Linux x86_64**. En Debian/Ubuntu se puede instalar el `.deb` con:
 
 ```bash
-sudo apt install ./src-tauri/target/release/bundle/deb/clipvault-local_0.2.0_amd64.deb
+sudo apt install ./src-tauri/target/release/bundle/deb/clipvault-local_0.4.0_amd64.deb
 ```
 
-AppImage es portable. La actualización automática de ClipVault actualmente está disponible solo para AppImage Linux; `.deb` y `.rpm` se actualizan instalando un paquete nuevo. Debido a la rotación de clave de `v0.2.0`, las instalaciones anteriores deben instalar esta versión manualmente; las versiones posteriores firmadas con la clave actual podrán actualizarse desde la interfaz.
+AppImage es portable. La actualización automática de ClipVault actualmente está disponible solo para AppImage Linux; `.deb` y `.rpm` se actualizan instalando un paquete nuevo. La clave se rotó en `v0.2.0`: instalaciones anteriores a esa versión deben instalar manualmente una versión firmada con la clave actual antes de usar el actualizador.
 
 ### Crear instalador de Windows
 
@@ -225,7 +118,7 @@ Los artefactos quedan bajo `src-tauri/gen/android/app/build/outputs/`. Para dist
 
 ## Publicar una release de ClipVault
 
-Cada versión de ClipVault debe usar el mismo número SemVer en `clipvault-local/package.json`, `clipvault-local/src-tauri/Cargo.toml` y `clipvault-local/src-tauri/tauri.conf.json`. Sube el código fuente y crea un tag como `v0.4.0`.
+Cada versión de ClipVault debe usar el mismo número SemVer en `clipvault-local/package.json`, `clipvault-local/src-tauri/Cargo.toml` y `clipvault-local/src-tauri/tauri.conf.json`. Sube el código fuente y crea un tag como `v0.5.0`.
 
 Para compilar una AppImage de actualización firmada en Linux x86_64, se necesita la clave privada de Tauri guardada fuera del repositorio:
 
@@ -239,7 +132,7 @@ Adjunta a la release el AppImage, su `.sig`, `clipvault-update.json` y los insta
 
 ## Estado de publicación y compatibilidad
 
-- La release `v0.2.0` es pública y se puede descargar desde GitHub.
+- La release `v0.4.0` es pública y se puede descargar desde GitHub.
 - Los paquetes publicados son para Linux x86_64; no son instaladores Windows ni APK.
 - El `.deb` requiere una distribución Debian/Ubuntu compatible con las dependencias del paquete.
 - AppImage requiere una arquitectura compatible y librerías del sistema compatibles con el entorno Linux.

@@ -1,0 +1,4 @@
+# Proyectos trasladados a DaniDev-19/backend-practicas-rust.
+# Mantiene ignorados restos locales de compilación/configuración en este checkout.
+/crud/
+/notas-cli/
